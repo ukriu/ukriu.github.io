@@ -4,13 +4,13 @@ function togglePlayPause() {
 
     if (audio.paused) {
         audio.play();
-        playButton.style.color = "crimson";
+        playButton.style.color = "var(--highlight-color)";
     } else {
         audio.pause();
-        playButton.style.color = "lavenderblush";
+        playButton.style.color = "var(--secondary-color)";
     }
 }
 
 document.getElementById("audioPlayer").addEventListener("ended", function() {
-    document.getElementById("playButton").style.color = "rgb(255, 0, 255)";
+    document.getElementById("playButton").style.color = "var(--secondary-color)";
 });
