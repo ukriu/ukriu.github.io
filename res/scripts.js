@@ -30,7 +30,7 @@ if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
     title: "break/apart",
     artist: "voira",
     album: "break/apart",
-    artwork: [{ src: new URL("album-cover.jpg", audio.src).href, sizes: "512x512", type: "image/jpeg" }],
+    artwork: [{ src: new URL("media/album-cover.jpg", document.currentScript.src).href, sizes: "512x512", type: "image/jpeg" }],
   });
 
   function updateMediaSession() {
@@ -118,7 +118,7 @@ function enablePageNavigation() {
   if (document.readyState === "complete") warmPages();
   else window.addEventListener("load", warmPages, { once: true });
   // These elements survive URL changes, including when the player has not loaded yet.
-  audio.src = audio.src;
+  for (const source of audio.querySelectorAll("source")) source.src = source.src;
   const stylesheet = document.querySelector('link[rel="stylesheet"]');
   stylesheet.href = stylesheet.href;
 

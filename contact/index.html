@@ -76,7 +76,10 @@
             <a href="https://horser.ing/next/ukriu" aria-label="Next site in horsering" title="Next site">→</a>
           </div>
         </div>
-        <audio id="audioPlayer" preload="none" src="../res/media/bg.m4a"></audio>
+        <audio id="audioPlayer" preload="none">
+          <source src="../res/media/bg.opus" type='audio/ogg; codecs="opus"'>
+          <source src="../res/media/bg.m4a" type="audio/mp4">
+        </audio>
         <button id="playButton" type="button" aria-pressed="false">♫ break apart - voira · <span id="playAction">[play]</span></button>
         <a class="archives" href="https://archive.ukriu.com">archives</a>
         <script defer src="../posts/posts.js"></script>
