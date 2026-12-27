@@ -134,8 +134,7 @@ footer .archives { grid-area: archives; justify-self: end; }
 .project-links a { display: inline-flex; align-items: center; min-height: 24px; }
 .project-stars { margin-inline-start: auto; color: var(--star-color); white-space: nowrap; }
 .project-stars:hover { color: var(--star-color); }
-.projects-more { margin: 1.25rem 0 0; padding: .75rem 1rem; border: 1px solid var(--divider-color); background: var(--background-color); color: var(--secondary-color); font-size: .875rem; }
-.projects-more a { color: var(--highlight-color); }
+.projects-more { margin: 1.25rem 0 0; }
 @media (max-width: 30rem) {
   main nav { flex-wrap: wrap; }
   main nav a { flex: 1 0 30%; }
