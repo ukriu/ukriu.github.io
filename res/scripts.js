@@ -8,20 +8,65 @@ function updatePlayback() {
   button.setAttribute("aria-pressed", String(!audio.paused));
 }
 
-button.addEventListener("click", async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-    } catch {
-      action.textContent = "Retry playback";
-    }
-  } else {
-    audio.pause();
+async function playAudio() {
+  try {
+    await audio.play();
+  } catch {
+    action.textContent = "Retry playback";
   }
+}
+
+button.addEventListener("click", () => {
+  if (audio.paused) playAudio();
+  else audio.pause();
 });
 audio.addEventListener("play", updatePlayback);
 audio.addEventListener("pause", updatePlayback);
 audio.addEventListener("ended", updatePlayback);
+
+if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
+  const session = navigator.mediaSession;
+  session.metadata = new MediaMetadata({
+    title: "break/apart",
+    artist: "voira",
+    album: "break/apart",
+    artwork: [{ src: new URL("album-cover.jpg", audio.src).href, sizes: "512x512", type: "image/jpeg" }],
+  });
+
+  function updateMediaSession() {
+    session.playbackState = audio.ended ? "none" : audio.paused ? "paused" : "playing";
+    if (session.setPositionState && Number.isFinite(audio.duration) && audio.duration > 0 && audio.playbackRate > 0) {
+      session.setPositionState({
+        duration: audio.duration,
+        playbackRate: audio.playbackRate,
+        position: Math.min(audio.duration, Math.max(0, audio.currentTime)),
+      });
+    }
+  }
+  function seek(position) {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    audio.currentTime = Math.min(audio.duration, Math.max(0, position));
+    updateMediaSession();
+  }
+  const handlers = {
+    play: playAudio,
+    pause: () => audio.pause(),
+    stop: () => { audio.pause(); seek(0); },
+    seekto: details => seek(details.seekTime),
+    seekbackward: details => seek(audio.currentTime - (details.seekOffset || 10)),
+    seekforward: details => seek(audio.currentTime + (details.seekOffset || 10)),
+  };
+  for (const [name, handler] of Object.entries(handlers)) {
+    try {
+      session.setActionHandler(name, handler);
+    } catch {
+      // Browsers expose different subsets of media control actions.
+    }
+  }
+  for (const event of ["play", "pause", "ended", "loadedmetadata", "durationchange", "timeupdate", "seeked", "ratechange"]) {
+    audio.addEventListener(event, updateMediaSession);
+  }
+}
 
 const dice = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 document.getElementById("randomDice").textContent = dice[Math.floor(Math.random() * dice.length)];
