@@ -1,8 +1,10 @@
 const audio = document.getElementById("audioPlayer");
 const button = document.getElementById("playButton");
 
+const action = document.getElementById("playAction");
+
 function updatePlayback() {
-  button.textContent = audio.paused ? "♫ Play music" : "♫ Pause music";
+  action.textContent = audio.paused ? "Play" : "Pause";
   button.setAttribute("aria-pressed", String(!audio.paused));
 }
 
@@ -11,7 +13,7 @@ button.addEventListener("click", async () => {
     try {
       await audio.play();
     } catch {
-      button.textContent = "Retry playback";
+      action.textContent = "Retry playback";
     }
   } else {
     audio.pause();
