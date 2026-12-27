@@ -53,7 +53,21 @@ section + section { margin-top: 2rem; }
 .text-box-owner { border-inline-start: 2px solid var(--highlight-color); }
 .post img { max-width: 100%; }
 code { background: var(--surface-color); }
-footer { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "ring player archives"; align-items: center; gap: 1rem; padding: 1rem 0; margin-top: 1.5rem; font-size: .875rem; }
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--background-color);
+  border-top: 1px solid var(--divider-color);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "ring player archives";
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom, 0px));
+  margin-top: 1.5rem;
+  font-size: .875rem;
+}
 button { cursor: pointer; color: inherit; background: var(--surface-color); border: 1px solid var(--divider-color); padding: .4rem .75rem; font-size: 1rem; }
 ::selection { color: var(--background-color); background: var(--highlight-color); }
 footer .ring { grid-area: ring; justify-self: start; }
