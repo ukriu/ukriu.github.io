@@ -26,6 +26,7 @@ header { border-bottom: 1px solid var(--divider-color); background: var(--surfac
 .masthead, main, footer { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-links { display: flex; gap: 1rem; }
+.header-links a, footer .archives { display: inline-flex; align-items: center; min-height: 24px; }
 main { flex: 1; }
 .masthead { min-height: 3.75rem; }
 a { color: inherit; text-underline-offset: .22em; }
@@ -94,7 +95,7 @@ footer {
 button { cursor: pointer; color: inherit; background: var(--surface-color); border: 1px solid var(--divider-color); padding: .4rem .75rem; font-size: 1rem; }
 ::selection { color: var(--background-color); background: var(--highlight-color); }
 footer .ring { grid-area: ring; justify-self: start; display: grid; justify-items: center; gap: .15rem; }
-.ring-name { font-family: var(--font); line-height: 1; text-decoration: none; }
+.ring-name { display: inline-flex; align-items: center; min-height: 24px; font-family: var(--font); line-height: 1; text-decoration: none; }
 .ring-controls { display: flex; gap: .25rem; }
 .ring-controls a {
   display: grid;
