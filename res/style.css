@@ -61,7 +61,9 @@ footer #playButton { grid-area: player; justify-self: center; }
 footer .archives { grid-area: archives; justify-self: end; }
 @media (max-width: 40rem) {
   footer { grid-template-columns: 1fr 1fr; grid-template-areas: "ring archives" "player player"; }
+  footer #playButton { justify-self: stretch; }
 }
 @media (max-width: 30rem) {
   .profile { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .profile img { align-self: center; }
 }
