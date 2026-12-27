@@ -25,3 +25,57 @@ audio.addEventListener("ended", updatePlayback);
 
 const dice = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 document.getElementById("randomDice").textContent = dice[Math.floor(Math.random() * dice.length)];
+
+fetchPosts(document.getElementById("posts-container"));
+
+// Local file previews use ordinary links because browsers restrict fetching file URLs.
+if (location.protocol === "https:" || location.protocol === "http:") {
+  enablePageNavigation();
+}
+
+function enablePageNavigation() {
+  const routes = new Set([...document.querySelectorAll("main nav a")].map(link => link.href));
+  let pending;
+  // These elements survive URL changes, including when the player has not loaded yet.
+  audio.src = audio.src;
+  const stylesheet = document.querySelector('link[rel="stylesheet"]');
+  stylesheet.href = stylesheet.href;
+
+  async function navigate(url, push) {
+    pending?.abort();
+    const request = new AbortController();
+    pending = request;
+    try {
+      const response = await fetch(url, { signal: request.signal });
+      if (!response.ok) throw new Error("Page unavailable");
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      const main = page.querySelector("main");
+      const header = page.querySelector("header");
+      if (!main || !header || !page.getElementById("audioPlayer")) throw new Error("Standalone page");
+      if (request.signal.aborted) return;
+      if (push) history.pushState(null, "", url);
+      document.querySelector("main").replaceWith(main);
+      document.querySelector("header").replaceWith(header);
+      document.title = page.title;
+      const metadata = 'meta[name], meta[property], link[rel]:not([rel="stylesheet"])';
+      document.head.querySelectorAll(metadata).forEach(node => node.remove());
+      document.head.append(...page.head.querySelectorAll(metadata));
+      fetchPosts(main.querySelector("#posts-container"));
+      main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+      if (push) window.scrollTo(0, 0);
+    } catch {
+      if (!request.signal.aborted) location.replace(url);
+    }
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("main nav a, header a");
+    if (!link || !routes.has(link.href) || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target) return;
+    event.preventDefault();
+    if (link.href === location.href) pending?.abort();
+    else navigate(link.href, true);
+  });
+  window.addEventListener("popstate", () => navigate(location.href, false));
+}

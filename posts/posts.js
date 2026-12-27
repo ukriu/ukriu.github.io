@@ -1,17 +1,18 @@
-async function fetchPosts() {
+const postsUrl = new URL("posts.json", document.currentScript.src);
+
+async function fetchPosts(container) {
+    if (!container) return;
     try {
-        const response = await fetch('./posts.json');
+        const response = await fetch(postsUrl);
         const data = await response.json();
         data.sort((a, b) => b.order - a.order);
-        displayPosts(data);
+        displayPosts(data, container);
     } catch (error) {
         console.error('Error fetching posts:', error);
     }
 }
 
-function displayPosts(posts) {
-    const container = document.getElementById('posts-container');
-    if (!container) return;
+function displayPosts(posts, container) {
     container.innerHTML = '';
 
     posts.forEach(post => {
@@ -118,5 +119,3 @@ function displayPosts(posts) {
         container.appendChild(document.createElement('br'));
     });
 }
-
-fetchPosts();
