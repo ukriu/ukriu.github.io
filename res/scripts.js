@@ -27,6 +27,7 @@ const dice = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 document.getElementById("randomDice").textContent = dice[Math.floor(Math.random() * dice.length)];
 
 fetchPosts(document.getElementById("posts-container"));
+fetchProjects(document.getElementById("projects-grid"));
 
 // Local file previews use ordinary links because browsers restrict fetching file URLs.
 if (location.protocol === "https:" || location.protocol === "http:") {
@@ -96,6 +97,7 @@ function enablePageNavigation() {
       document.head.querySelectorAll(metadata).forEach(node => node.remove());
       document.head.append(...page.head.querySelectorAll(metadata));
       fetchPosts(main.querySelector("#posts-container"));
+      fetchProjects(main.querySelector("#projects-grid"));
       main.tabIndex = -1;
       main.focus({ preventScroll: true });
       if (push) window.scrollTo(0, 0);

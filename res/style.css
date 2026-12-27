@@ -14,6 +14,7 @@
   --color: #eeeaf0;
   --background-color: #241629;
   --highlight-color: #d8bfd8;
+  --star-color: #f0d66a;
   --surface-color: color-mix(in srgb, var(--background-color) 94%, var(--color));
   --secondary-color: color-mix(in srgb, var(--color) 76%, var(--background-color));
   --divider-color: color-mix(in srgb, var(--background-color) 77%, var(--color));
@@ -119,4 +120,23 @@ footer .archives { grid-area: archives; justify-self: end; }
 @media (max-width: 30rem) {
   .profile { align-items: flex-start; flex-direction: column; gap: .5rem; }
   .profile img { align-self: center; }
+}
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.project-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--divider-color); background: var(--background-color); }
+.project-thumbnail { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--background-color); color: var(--secondary-color); border-bottom: 1px solid var(--divider-color); overflow: hidden; }
+.project-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-details { display: flex; flex-direction: column; flex: 1; padding: 1rem; }
+.project-details h2 { margin: 0 0 .4rem; font-size: 1.5rem; line-height: 1.2; }
+.project-details h2 a { text-decoration: none; }
+.project-details p { margin: 0 0 1rem; color: var(--secondary-color); font-size: .875rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: auto; font-size: .8125rem; }
+.project-links a { display: inline-flex; align-items: center; min-height: 24px; }
+.project-stars { margin-inline-start: auto; color: var(--star-color); white-space: nowrap; }
+.project-stars:hover { color: var(--star-color); }
+.projects-more { margin: 1.25rem 0 0; padding: .75rem 1rem; border: 1px solid var(--divider-color); background: var(--background-color); color: var(--secondary-color); font-size: .875rem; }
+.projects-more a { color: var(--highlight-color); }
+@media (max-width: 30rem) {
+  main nav { flex-wrap: wrap; }
+  main nav a { flex: 1 0 30%; }
 }

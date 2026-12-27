@@ -36,7 +36,7 @@
       <link rel="manifest" href="favicon/site.webmanifest">
       <link rel="canonical" href="https://ukriu.com/">
       <script>
-        const routes = new Map([["about", "about/"], ["socials", "contact/"], ["posts", "posts/"]]);
+        const routes = new Map([["about", "about/"], ["socials", "contact/"], ["projects", "projects/"], ["posts", "posts/"]]);
         const params = new URLSearchParams(location.search);
         for (const [key, path] of routes) {
           if (params.has(key)) {
@@ -64,6 +64,7 @@
           <a href="./" aria-current="page">home</a>
           <a href="about/">about</a>
           <a href="contact/">socials</a>
+          <a href="projects/">projects</a>
           <a href="posts/">posts</a>
           </nav>
           <div class="content"><div class="profile"><img src="res/media/200-pfp.webp" alt="ukriu’s avatar" width="125" height="125">
@@ -83,6 +84,7 @@
         <button id="playButton" type="button" aria-pressed="false">♫ break apart - voira · <span id="playAction">[play]</span></button>
         <a class="archives" href="https://archive.ukriu.com">archives</a>
         <script defer src="posts/posts.js"></script>
+        <script defer src="projects/projects.js"></script>
         <script defer src="res/scripts.js"></script></footer>
    </body>
 </html>
