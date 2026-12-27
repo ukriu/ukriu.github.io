@@ -1,11 +1,18 @@
 const postsUrl = new URL("posts.json", document.currentScript.src);
 
+let postsData;
+
 async function fetchPosts(container) {
     if (!container) return;
     try {
-        const response = await fetch(postsUrl);
-        const data = await response.json();
-        data.sort((a, b) => b.order - a.order);
+        postsData ||= fetch(postsUrl).then(response => {
+            if (!response.ok) throw new Error("Posts unavailable");
+            return response.json();
+        }).then(data => data.sort((a, b) => b.order - a.order)).catch(error => {
+            postsData = undefined;
+            throw error;
+        });
+        const data = await postsData;
         displayPosts(data, container);
     } catch (error) {
         console.error('Error fetching posts:', error);

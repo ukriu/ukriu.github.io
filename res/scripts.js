@@ -36,6 +36,41 @@ if (location.protocol === "https:" || location.protocol === "http:") {
 function enablePageNavigation() {
   const routes = new Set([...document.querySelectorAll("main nav a")].map(link => link.href));
   let pending;
+  const pages = new Map([[location.href, Promise.resolve(document.documentElement.outerHTML)]]);
+
+  function loadPage(url) {
+    if (!pages.has(url)) {
+      const result = fetch(url).then(response => {
+        if (!response.ok) throw new Error("Page unavailable");
+        return response.text();
+      }).catch(error => {
+        pages.delete(url);
+        throw error;
+      });
+      pages.set(url, result);
+    }
+    return pages.get(url);
+  }
+
+  function prefetch(url) {
+    if (routes.has(url)) loadPage(url).catch(() => {});
+  }
+
+  for (const eventName of ["pointerover", "focusin", "touchstart"]) {
+    document.addEventListener(eventName, event => {
+      const link = event.target.closest("main nav a, header a");
+      if (link) prefetch(link.href);
+    }, { passive: true });
+  }
+
+  function warmPages() {
+    if (navigator.connection?.saveData) return;
+    const run = () => routes.forEach(prefetch);
+    if ("requestIdleCallback" in window) window.requestIdleCallback(run);
+    else setTimeout(run, 1000);
+  }
+  if (document.readyState === "complete") warmPages();
+  else window.addEventListener("load", warmPages, { once: true });
   // These elements survive URL changes, including when the player has not loaded yet.
   audio.src = audio.src;
   const stylesheet = document.querySelector('link[rel="stylesheet"]');
@@ -46,9 +81,9 @@ function enablePageNavigation() {
     const request = new AbortController();
     pending = request;
     try {
-      const response = await fetch(url, { signal: request.signal });
-      if (!response.ok) throw new Error("Page unavailable");
-      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      const html = await loadPage(url);
+      if (request.signal.aborted) return;
+      const page = new DOMParser().parseFromString(html, "text/html");
       const main = page.querySelector("main");
       const header = page.querySelector("header");
       if (!main || !header || !page.getElementById("audioPlayer")) throw new Error("Standalone page");
