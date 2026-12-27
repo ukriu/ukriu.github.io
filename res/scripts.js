@@ -35,7 +35,7 @@ if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
 
   let artworkRequest;
   audio.addEventListener("play", () => {
-    artworkRequest ||= loadOpusArtwork(audio.currentSrc || audio.querySelector("source").src)
+    artworkRequest ||= loadOpusArtwork(audio.querySelector("source").src)
       .then(artwork => { session.metadata.artwork = [artwork]; })
       .catch(error => {
         artworkRequest = undefined;
