@@ -24,7 +24,7 @@
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; color: var(--color); background: var(--background-color); line-height: 1.55; }
 header { border-bottom: 1px solid var(--divider-color); background: var(--surface-color); }
 .masthead, main, footer { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
-.masthead, footer, .ring { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.masthead, .ring { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-links { display: flex; gap: 1rem; }
 main { flex: 1; }
 .masthead { min-height: 3.75rem; }
@@ -53,9 +53,15 @@ section + section { margin-top: 2rem; }
 .text-box-owner { border-inline-start: 2px solid var(--highlight-color); }
 .post img { max-width: 100%; }
 code { background: var(--surface-color); }
-footer { flex-wrap: wrap; padding: 1rem 0; margin-top: 1.5rem; font-size: .875rem; }
+footer { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "ring player archives"; align-items: center; gap: 1rem; padding: 1rem 0; margin-top: 1.5rem; font-size: .875rem; }
 button { cursor: pointer; color: inherit; background: var(--surface-color); border: 1px solid var(--divider-color); padding: .4rem .75rem; font-size: 1rem; }
 ::selection { color: var(--background-color); background: var(--highlight-color); }
+footer .ring { grid-area: ring; justify-self: start; }
+footer #playButton { grid-area: player; justify-self: center; }
+footer .archives { grid-area: archives; justify-self: end; }
+@media (max-width: 40rem) {
+  footer { grid-template-columns: 1fr 1fr; grid-template-areas: "ring archives" "player player"; }
+}
 @media (max-width: 30rem) {
   .profile { align-items: flex-start; flex-direction: column; gap: .5rem; }
 }

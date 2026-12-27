@@ -4,7 +4,7 @@ const button = document.getElementById("playButton");
 const action = document.getElementById("playAction");
 
 function updatePlayback() {
-  action.textContent = audio.paused ? "Play" : "Pause";
+  action.textContent = audio.paused ? "[play]" : "[pause]";
   button.setAttribute("aria-pressed", String(!audio.paused));
 }
 
