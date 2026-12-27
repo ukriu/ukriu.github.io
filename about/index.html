@@ -2,7 +2,7 @@
 <html lang="en">
    <head>
       <title>ukriu!about</title>
-      <link rel="stylesheet" type="text/css" href="../res/style.css">
+      <link rel="stylesheet" type="text/css" href="/res/style.css">
       <!-- Primary Meta Tags -->
       <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,51 +19,40 @@
       <!-- Twitter -->
       <meta property="twitter:card" content="summary_large_image">
       <!-- Favicons -->
-      <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-      <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-      <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-      <link rel="manifest" href="favicon/site.webmanifest">
+      <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+      <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+      <link rel="manifest" href="/favicon/site.webmanifest">
+      <link rel="canonical" href="https://ukriu.com/about/">
    </head>
    <body>
-      <header>
-         <h1>ukriu!about</h1>
-         <p>making myself suffer since ����</p>
-         <hr>
-         <div class="nav">
-            <a class="link" href="#" id="homeLink">home</a> | 
-            <a class="link active" href="#" id="aboutLink">about</a> | 
-            <a class="link" href="#" id="socialsLink">socials</a> | 
-            <a class="link" href="#" id="postsLink">posts</a>
-         </div>
-         <hr>
-      </header>
-      <main class="content">
-         <br>
-         <h1>ukriu! is ukriu's site</h1>
+      <header><div class="masthead">
+        <a class="wordmark" href="/">ukriu!</a>
+        <a href="https://archive.ukriu.com">archives</a>
+      </div></header>
+      <main>
+        <div class="intro"><h1>about</h1></div>
+        <div class="panel">
+          <nav aria-label="Main navigation">
+          <a href="/">home</a>
+          <a href="/about/" aria-current="page">about</a>
+          <a href="/contact/">socials</a>
+          <a href="/posts/">posts</a>
+          </nav>
+          <div class="content"><h2>ukriu! is ukriu's site</h2>
          <p>i'm ukriu, a person.</p>
          <p>i occasionally yap</p>
-         <p>usually procrastinate but i can do some useful things too<br>
+         <p>usually procrastinate but i can do some useful things too</p>
          <p>currently playing games like genshin or terraria</p>
-         <p>favourite genre of music is currently edm/pop</p>
+         <p>favourite genre of music is currently edm/pop</p></div>
+        </div>
       </main>
-      <footer>
-         <p style="text-align:center;">
-            <a id="playButton" href="#" onclick="event.preventDefault(); togglePlayPause();">
-            ~♫ 泣きながら「命に嫌われている。」歌ってみた【こはならむ】 ♫~
-            </a>
-         </p>
-         <audio id="audioPlayer" src="../res/media/bg.m4a" type="audio/m4a"></audio>
-         <hr>
-         <div id="container">
-            <div id="left">
-               <a class="link" href="https://archive.ukriu.com">archives</a>
-            </div>
-            <div id="right">
-               <a class="link" href="">do not click!</a>
-            </div>
-         </div>
-      </footer>
-      <script src="../res/scripts.js"></script>
-   </body>
+      <footer><div class="ring"><a href="https://horser.ing/prev/ukriu" aria-label="Previous site">←</a>
+          <a href="https://horser.ing">horsering</a>
+          <a id="randomDice" href="https://horser.ing/rand" aria-label="Random site">⚄</a>
+          <a href="https://horser.ing/next/ukriu" aria-label="Next site">→</a></div>
+        <audio id="audioPlayer" preload="none" src="/res/media/bg.m4a"></audio>
+        <button id="playButton" type="button" aria-pressed="false">♫ Play music</button>
+        <script defer src="/res/scripts.js"></script></footer>
    </body>
 </html>

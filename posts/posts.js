@@ -1,6 +1,6 @@
 async function fetchPosts() {
     try {
-        const response = await fetch('./posts/posts.json');
+        const response = await fetch('/posts/posts.json');
         const data = await response.json();
         data.sort((a, b) => b.order - a.order);
         displayPosts(data);
