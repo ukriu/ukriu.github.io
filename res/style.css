@@ -24,7 +24,7 @@
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; color: var(--color); background: var(--background-color); line-height: 1.55; }
 header { border-bottom: 1px solid var(--divider-color); background: var(--surface-color); }
 .masthead, main, footer { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
-.masthead, .ring { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-links { display: flex; gap: 1rem; }
 main { flex: 1; }
 .masthead { min-height: 3.75rem; }
@@ -70,7 +70,22 @@ footer {
 }
 button { cursor: pointer; color: inherit; background: var(--surface-color); border: 1px solid var(--divider-color); padding: .4rem .75rem; font-size: 1rem; }
 ::selection { color: var(--background-color); background: var(--highlight-color); }
-footer .ring { grid-area: ring; justify-self: start; }
+footer .ring { grid-area: ring; justify-self: start; display: grid; justify-items: center; gap: .15rem; }
+.ring-name { font-family: var(--font); line-height: 1; text-decoration: none; }
+.ring-controls { display: flex; gap: .25rem; }
+.ring-controls a {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  min-height: 1.5rem;
+  color: var(--secondary-color);
+  text-decoration: none;
+  line-height: 1;
+}
+.ring-controls a:hover, .ring-controls a:focus-visible {
+  color: var(--highlight-color);
+  background: var(--surface-color);
+}
 footer #playButton { grid-area: player; justify-self: center; }
 footer .archives { grid-area: archives; justify-self: end; }
 @media (max-width: 40rem) {

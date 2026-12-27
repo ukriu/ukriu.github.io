@@ -52,10 +52,14 @@
         </div>
       </main>
       <footer>
-        <div class="ring"><a href="https://horser.ing/prev/ukriu" aria-label="Previous site">←</a>
-          <a href="https://horser.ing">horsering</a>
-          <a id="randomDice" href="https://horser.ing/rand" aria-label="Random site">⚄</a>
-          <a href="https://horser.ing/next/ukriu" aria-label="Next site">→</a></div>
+        <div class="ring" role="group" aria-label="Horsering navigation">
+          <a class="ring-name" href="https://horser.ing">horsering</a>
+          <div class="ring-controls">
+            <a href="https://horser.ing/prev/ukriu" aria-label="Previous site in horsering" title="Previous site">←</a>
+            <a id="randomDice" href="https://horser.ing/rand" aria-label="Random site in horsering" title="Random site">⚄</a>
+            <a href="https://horser.ing/next/ukriu" aria-label="Next site in horsering" title="Next site">→</a>
+          </div>
+        </div>
         <audio id="audioPlayer" preload="none" src="../res/media/bg.m4a"></audio>
         <button id="playButton" type="button" aria-pressed="false">♫ break apart - voira · <span id="playAction">[play]</span></button>
         <a class="archives" href="https://archive.ukriu.com">archives</a>
