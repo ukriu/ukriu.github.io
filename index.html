@@ -2,7 +2,7 @@
 <html lang="en">
    <head>
       <title>ukriu!</title>
-      <link rel="stylesheet" type="text/css" href="/res/style.css">
+      <link rel="stylesheet" type="text/css" href="res/style.css">
       <!-- Primary Meta Tags  -->
       <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,13 +19,13 @@
       <!-- Twitter -->
       <meta property="twitter:card" content="summary_large_image">
       <!-- Favicons -->
-      <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-      <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-      <link rel="manifest" href="/favicon/site.webmanifest">
+      <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+      <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+      <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+      <link rel="manifest" href="favicon/site.webmanifest">
       <link rel="canonical" href="https://ukriu.com/">
       <script>
-        const routes = new Map([["about", "/about/"], ["socials", "/contact/"], ["posts", "/posts/"]]);
+        const routes = new Map([["about", "about/"], ["socials", "contact/"], ["posts", "posts/"]]);
         const params = new URLSearchParams(location.search);
         for (const [key, path] of routes) {
           if (params.has(key)) {
@@ -39,19 +39,19 @@
    </head>
    <body>
       <header><div class="masthead">
-        <a class="wordmark" href="/">ukriu!</a>
+        <a class="wordmark" href="./">ukriu!</a>
         <a href="https://archive.ukriu.com">archives</a>
       </div></header>
       <main>
         <div class="intro"><h1>ukriu!</h1><p>making myself suffer since ����</p></div>
         <div class="panel">
           <nav aria-label="Main navigation">
-          <a href="/" aria-current="page">home</a>
-          <a href="/about/">about</a>
-          <a href="/contact/">socials</a>
-          <a href="/posts/">posts</a>
+          <a href="./" aria-current="page">home</a>
+          <a href="about/">about</a>
+          <a href="contact/">socials</a>
+          <a href="posts/">posts</a>
           </nav>
-          <div class="content"><div class="profile"><img src="/res/media/125-pfp.webp" alt="ukriu’s avatar" width="125" height="125">
+          <div class="content"><div class="profile"><img src="res/media/125-pfp.webp" alt="ukriu’s avatar" width="125" height="125">
           <p>yes. i do exist.<br>we both currently exist!<br>but is that really a wonderful thing..?</p></div></div>
         </div>
       </main>
@@ -59,8 +59,8 @@
           <a href="https://horser.ing">horsering</a>
           <a id="randomDice" href="https://horser.ing/rand" aria-label="Random site">⚄</a>
           <a href="https://horser.ing/next/ukriu" aria-label="Next site">→</a></div>
-        <audio id="audioPlayer" preload="none" src="/res/media/bg.m4a"></audio>
+        <audio id="audioPlayer" preload="none" src="res/media/bg.m4a"></audio>
         <button id="playButton" type="button" aria-pressed="false">♫ Play music</button>
-        <script defer src="/res/scripts.js"></script></footer>
+        <script defer src="res/scripts.js"></script></footer>
    </body>
 </html>
