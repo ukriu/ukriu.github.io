@@ -22,10 +22,7 @@
 
 html, body {
   margin: 0 auto;
-  background: var(--background-color) url(media/bg.gif) repeat center center;
-  background-blend-mode: screen;
-  background-attachment: fixed;
-  background-size: cover;
+  background: var(--background-color);
 }
 
 body {
@@ -54,7 +51,6 @@ footer {
   bottom: 0;
   width: 100%;
   background: inherit;
-  background-blend-mode: inherit;
   z-index: 1000;
   flex-shrink: 0;
   padding: 10px 0;
