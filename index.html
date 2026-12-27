@@ -25,21 +25,23 @@
       <link rel="manifest" href="favicon/site.webmanifest">
       <link rel="canonical" href="https://ukriu.com/">
       <script>
-        const routes = new Map([["about", "about/index.html"], ["socials", "contact/index.html"], ["posts", "posts/index.html"]]);
+        const routes = new Map([["about", "about/"], ["socials", "contact/"], ["posts", "posts/"]]);
         const params = new URLSearchParams(location.search);
         for (const [key, path] of routes) {
           if (params.has(key)) {
             params.delete(key);
             const query = params.toString();
-            location.replace(path + (query ? "?" + query : "") + location.hash);
+            const destination = location.protocol === "file:" ? path + "index.html" : path;
+            location.replace(destination + (query ? "?" + query : "") + location.hash);
             break;
           }
         }
       </script>
+      <script defer src="res/local-links.js"></script>
    </head>
    <body>
       <header><div class="masthead">
-        <a class="wordmark" href="./index.html">ukriu!</a>
+        <a class="wordmark" href="./">ukriu!</a>
         <div class="header-links">
           <a href="https://github.com/ukriu/ukriu.github.io">source</a>
         </div>
@@ -48,10 +50,10 @@
         <div class="intro"><h1>ukriu!</h1><p>making myself suffer since ����</p></div>
         <div class="panel">
           <nav aria-label="Main navigation">
-          <a href="./index.html" aria-current="page">home</a>
-          <a href="about/index.html">about</a>
-          <a href="contact/index.html">socials</a>
-          <a href="posts/index.html">posts</a>
+          <a href="./" aria-current="page">home</a>
+          <a href="about/">about</a>
+          <a href="contact/">socials</a>
+          <a href="posts/">posts</a>
           </nav>
           <div class="content"><div class="profile"><img src="res/media/125-pfp.webp" alt="ukriu’s avatar" width="125" height="125">
           <p>yes. i do exist.<br>we both currently exist!<br>but is that really a wonderful thing..?</p></div></div>
