@@ -21,10 +21,12 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--color); background: var(--background-color); line-height: 1.55; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; color: var(--color); background: var(--background-color); line-height: 1.55; }
 header { border-bottom: 1px solid var(--divider-color); background: var(--surface-color); }
 .masthead, main, footer { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
 .masthead, footer, .ring { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.header-links { display: flex; gap: 1rem; }
+main { flex: 1; }
 .masthead { min-height: 3.75rem; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover, button:hover, button[aria-pressed="true"] { color: var(--highlight-color); }
