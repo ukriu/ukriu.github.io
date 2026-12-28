@@ -36,7 +36,7 @@
       <link rel="manifest" href="favicon/site.webmanifest">
       <link rel="canonical" href="https://ukriu.com/">
       <script>
-        const routes = new Map([["about", "about/"], ["socials", "contact/"], ["projects", "projects/"], ["posts", "posts/"]]);
+        const routes = new Map([["about", "about/"], ["socials", "socials/"], ["projects", "projects/"], ["posts", "posts/"]]);
         const params = new URLSearchParams(location.search);
         for (const [key, path] of routes) {
           if (params.has(key)) {
@@ -63,7 +63,7 @@
           <nav aria-label="Main navigation">
           <a href="./" aria-current="page">home</a>
           <a href="about/">about</a>
-          <a href="contact/">socials</a>
+          <a href="socials/">socials</a>
           <a href="projects/">projects</a>
           <a href="posts/">posts</a>
           </nav>
