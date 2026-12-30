@@ -1,18 +1,1 @@
-[
-  {
-    "github": "https://github.com/ukriu/embedbuilder",
-    "title": "Embed Builder",
-    "description": "Easy and extensive meta-tag generator for your websites!",
-    "thumbnail": "https://raw.githubusercontent.com/ukriu/embedbuilder/main/res/media/meta-img.webp",
-    "url": "https://embedbuilder.ukriu.com/",
-    "urlText": "Visit"
-  },
-  {
-    "github": "https://github.com/ukriu/HyperUnlocked",
-    "title": "HyperUnlocked",
-    "description": "A Magisk/KernelSU/APatch module to unlock high-end features on all Xiaomi devices.",
-    "thumbnail": "https://raw.githubusercontent.com/ukriu/HyperUnlocked/refs/heads/main/banner/HyperUnlockedBannerDark.png",
-    "url": "https://github.com/ukriu/HyperUnlocked#download",
-    "urlText": "Download"
-  }
-]
+[{"github":"https://github.com/ukriu/embedbuilder","title":"Embed Builder","description":"Easy and extensive meta-tag generator for your websites!","thumbnail":"https://raw.githubusercontent.com/ukriu/embedbuilder/main/res/media/meta-img.webp","url":"https://embedbuilder.ukriu.com/","urlText":"Visit"},{"github":"https://github.com/ukriu/HyperUnlocked","title":"HyperUnlocked","description":"A Magisk/KernelSU/APatch module to unlock high-end features on all Xiaomi devices.","thumbnail":"https://raw.githubusercontent.com/ukriu/HyperUnlocked/refs/heads/main/banner/HyperUnlockedBannerDark.png","url":"https://github.com/ukriu/HyperUnlocked#download","urlText":"Download"}]

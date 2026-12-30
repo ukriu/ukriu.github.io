@@ -1,16 +1,1 @@
-function togglePlayPause() {
-    var audio = document.getElementById("audioPlayer");
-    var playButton = document.getElementById("playButton");
-
-    if (audio.paused) {
-        audio.play();
-        playButton.style.color = "var(--highlight-color)";
-    } else {
-        audio.pause();
-        playButton.style.color = "var(--secondary-color)";
-    }
-}
-
-document.getElementById("audioPlayer").addEventListener("ended", function() {
-    document.getElementById("playButton").style.color = "var(--secondary-color)";
-});
+function togglePlayPause(){var e=document.getElementById("audioPlayer"),o=document.getElementById("playButton");e.paused?(e.play(),o.style.color="var(--highlight-color)"):(e.pause(),o.style.color="var(--secondary-color)")}document.getElementById("audioPlayer").addEventListener("ended",function(){document.getElementById("playButton").style.color="var(--secondary-color)"});
